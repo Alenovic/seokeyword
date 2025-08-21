@@ -1,0 +1,317 @@
+{
+  "name": "SEO Keywords",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1fdZ4xYto3CYDKoiEH_wVJz9aq3caxkKVQmU0JiAtHC4",
+          "mode": "list",
+          "cachedResultName": "Keywords",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fdZ4xYto3CYDKoiEH_wVJz9aq3caxkKVQmU0JiAtHC4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Tabellenblatt1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fdZ4xYto3CYDKoiEH_wVJz9aq3caxkKVQmU0JiAtHC4/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -96
+      ],
+      "id": "8f888b7f-5a25-4045-bb3b-233cbf4b4642",
+      "name": "Google Sheets Trigger1",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "HuQAXVPvlgCmOHTs",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "keywords_data",
+        "operation": "get-keywords-for-keywords",
+        "keywords_for_keywords": {
+          "values": [
+            {
+              "value": "={{ $json.Keyword }}"
+            }
+          ]
+        },
+        "location_name_required": "germany",
+        "language_name_required": "german",
+        "search_partners": true,
+        "date_from": "2023-08-01T00:00:00",
+        "date_to": "2025-08-18T00:00:00",
+        "sort_by": "search_volume"
+      },
+      "type": "n8n-nodes-dataforseo.dataForSeo",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -32
+      ],
+      "id": "a65fc8f1-a359-43ce-8f0c-1070ef2d0447",
+      "name": "Get keywords for keywords",
+      "credentials": {
+        "dataForSeoApi": {
+          "id": "Iui2Y8jqbHAfrcvv",
+          "name": "DataForSEO account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "tasks[0].result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        16,
+        -32
+      ],
+      "id": "61a30df0-ef7f-4996-bbd9-f6efa9fccae3",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        64
+      ],
+      "id": "00f78d42-76ec-4714-bc00-9d527ba5b794",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eea1d420-9bf3-49b2-aa0e-de32fd7a65f0",
+              "name": "keyword",
+              "value": "={{ $json.keyword }}",
+              "type": "string"
+            },
+            {
+              "id": "0a270f4a-f428-4476-8ea1-c105f7a53a8d",
+              "name": "search_volume",
+              "value": "={{ $json.search_volume }}",
+              "type": "string"
+            },
+            {
+              "id": "bd0ac756-7faf-4e85-b57a-71e356863f41",
+              "name": "low_page_bid",
+              "value": "={{ $json.low_top_of_page_bid }}",
+              "type": "string"
+            },
+            {
+              "id": "1104519e-0a0b-4d56-9326-c9e96866d997",
+              "name": "high_page_bid",
+              "value": "={{ $json.high_top_of_page_bid }}",
+              "type": "string"
+            },
+            {
+              "id": "59c465e2-edb0-4ed8-9c31-e1cda06d50e7",
+              "name": "cpc",
+              "value": "={{ $json.cpc }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        -32
+      ],
+      "id": "8e28a3e9-541b-454a-9543-03fece2ed598",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1fdZ4xYto3CYDKoiEH_wVJz9aq3caxkKVQmU0JiAtHC4",
+          "mode": "list",
+          "cachedResultName": "Keywords",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fdZ4xYto3CYDKoiEH_wVJz9aq3caxkKVQmU0JiAtHC4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Tabellenblatt1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fdZ4xYto3CYDKoiEH_wVJz9aq3caxkKVQmU0JiAtHC4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Keyword": "={{ $json.keyword }}",
+            "search_volumesearch_volume": "={{ $json.search_volume }}",
+            "low_page_bid": "={{ $json.low_page_bid }}",
+            "high_page_bid": "={{ $json.high_page_bid }}",
+            "cpc": "={{ $json.cpc }}"
+          },
+          "matchingColumns": [
+            "Keyword"
+          ],
+          "schema": [
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "search_volumesearch_volume",
+              "displayName": "search_volumesearch_volume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "low_page_bid",
+              "displayName": "low_page_bid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "high_page_bid",
+              "displayName": "high_page_bid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cpc",
+              "displayName": "cpc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        -32
+      ],
+      "id": "3cb591a0-1520-486e-87fe-c70a3d59f789",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1VLz9gmHZIOJXIWM",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Get keywords for keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get keywords for keywords": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get keywords for keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1867679c-8995-4af4-98df-65b6920c83f7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bec8c5cfd29a9d39ababc02e1ffc6edaf3adddc7839c2be8ad7a51ea44d5658f"
+  },
+  "id": "zafGnVTVGMPzvDv0",
+  "tags": []
+}
